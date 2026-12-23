@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IDAMP Analytics Report - 20261223_152523</title>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .header {
+            background: linear-gradient(135deg, #1e40af, #2563eb);
+            color: white;
+            padding: 40px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        .header p {
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .card h2 {
+            color: #1e40af;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 10px;
+        }
+        .card h3 {
+            color: #374151;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        .narrative {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: #4b5563;
+        }
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+        .chart-container {
+            background: #f9fafb;
+            padding: 20px;
+            border-radius: 6px;
+            border: 1px solid #e5e7eb;
+        }
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.9rem;
+        }
+        .data-table th {
+            background: #f3f4f6;
+            padding: 12px;
+            text-align: left;
+            border-bottom: 2px solid #e5e7eb;
+            font-weight: 600;
+            color: #374151;
+        }
+        .data-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .data-table tr:hover {
+            background: #f9fafb;
+        }
+        .sql-block {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-family: "SF Mono", "Fira Mono", monospace;
+            font-size: 0.85rem;
+            margin: 15px 0;
+        }
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: #9ca3af;
+            border-top: 1px solid #e5e7eb;
+            margin-top: 40px;
+        }
+        .meta {
+            font-size: 0.85rem;
+            color: #9ca3af;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 Analytics Report</h1>
+            <p><strong>Question:</strong> Which product category generated the highest total sales revenue?</p>
+            <p class="meta">Run ID: 20261223_152523 · Generated: 2026-12-23 15:26:19 UTC</p>
+        </div>
+        
+        <div class="card">
+            <h2>📈 Executive Summary</h2>
+            <div class="narrative">
+                <strong>Analysis Summary</strong><br>
+        The data has been processed through the medallion pipeline (Bronze → Silver → Gold layers).
+        The Gold layer contains aggregated results that answer your business question: 
+        <em>Which product category generated the highest total sales revenue?</em><br>
+        See the data table below for the detailed results.
+            </div>
+        </div>
+        
+        
+        
+        <div class="card">
+            <h2>📊 Data Table</h2>
+            <table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>pk_gold_id</th>
+      <th>category</th>
+      <th>total_revenue</th>
+      <th>total_quantity</th>
+      <th>transaction_count</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>Apparel</td>
+      <td>11757.82</td>
+      <td>131</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>BEAUTY</td>
+      <td>990.88</td>
+      <td>18</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>Beauty</td>
+      <td>25807.26</td>
+      <td>100</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>Clothing</td>
+      <td>1473.13</td>
+      <td>18</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>Cosmetics</td>
+      <td>1045.20</td>
+      <td>5</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>ELECTRONICS</td>
+      <td>8519.12</td>
+      <td>11</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>Elec.</td>
+      <td>9377.33</td>
+      <td>14</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>8</td>
+      <td>Electronic</td>
+      <td>1393.95</td>
+      <td>5</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>9</td>
+      <td>Electronics</td>
+      <td>126742.07</td>
+      <td>173</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>10</td>
+      <td>HOME &amp; KITCHEN</td>
+      <td>808.27</td>
+      <td>4</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>11</td>
+      <td>Home</td>
+      <td>3092.24</td>
+      <td>14</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>12</td>
+      <td>Home &amp; Kitchen</td>
+      <td>17927.30</td>
+      <td>54</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>13</td>
+      <td>SPORTS</td>
+      <td>183.30</td>
+      <td>3</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>14</td>
+      <td>Sport</td>
+      <td>1870.50</td>
+      <td>21</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>15</td>
+      <td>Sporting Goods</td>
+      <td>203.87</td>
+      <td>7</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>16</td>
+      <td>Sports</td>
+      <td>10317.20</td>
+      <td>125</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>17</td>
+      <td>apparel</td>
+      <td>1523.34</td>
+      <td>12</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>18</td>
+      <td>beauty</td>
+      <td>102.78</td>
+      <td>6</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>19</td>
+      <td>electronics</td>
+      <td>536.80</td>
+      <td>2</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>20</td>
+      <td>home &amp; kitchen</td>
+      <td>1182.06</td>
+      <td>6</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>21</td>
+      <td>sports</td>
+      <td>1180.80</td>
+      <td>4</td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table>
+        </div>
+        
+        <div class="card">
+            <h2>🔍 Query</h2>
+            <div class="sql-block">No SQL query available.</div>
+        </div>
+        
+        <div class="footer">
+            <p><strong>IDAMP Pipeline</strong> · Intent-Driven Agentic Medallion Pipeline</p>
+            <p>Run ID: <code>20261223_152523</code></p>
+        </div>
+    </div>
+</body>
+</html>

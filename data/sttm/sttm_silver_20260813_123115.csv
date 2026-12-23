@@ -1,0 +1,17 @@
+source_schema,source_table,source_column,target_schema,target_table,target_column,transformation_type,transformation_logic
+bronze,sales_data_bronze,transaction_id,silver,sales_data_silver,transaction_id,type_cast,int
+bronze,sales_data_bronze,transaction_date,silver,sales_data_silver,transaction_date,date
+bronze,sales_data_bronze,product_id,silver,sales_data_silver,product_id,type_cast,int
+bronze,sales_data_bronze,store_id,silver,sales_data_silver,store_id,type_cast,int
+bronze,sales_data_bronze,quantity,silver,sales_data_silver,quantity,type_cast,int
+bronze,sales_data_bronze,total_amount,silver,sales_data_silver,total_amount,type_cast,float
+bronze,sales_data_bronze,category,silver,sales_data_silver,category,lowercase
+bronze,products_bronze,product_id,silver,products_silver,product_id,type_cast,int
+bronze,products_bronze,product_name,silver,products_silver,product_name,strip
+bronze,products_bronze,category,silver,products_silver,category,lowercase
+bronze,products_bronze,unit_price,silver,products_silver,unit_price,type_cast,float
+bronze,stores_bronze,store_id,silver,stores_bronze,store_id,type_cast,int
+bronze,stores_bronze,store_name,silver,stores_bronze,store_name,strip
+bronze,stores_bronze,city,silver,stores_bronze,city,lowercase
+bronze,stores_bronze,region,silver,stores_bronze,region,lowercase
+bronze,stores_bronze,state,silver,stores_bronze,state,uppercase

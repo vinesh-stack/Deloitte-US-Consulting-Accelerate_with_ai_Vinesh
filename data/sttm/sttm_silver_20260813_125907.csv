@@ -1,0 +1,27 @@
+source_schema,source_table,source_column,target_schema,target_table,target_column,transformation_type,transformation_logic
+sales_data,sales_data,transaction_id,sales_data_silver,sales_data,transaction_id,type_cast,str
+sales_data,sales_data,transaction_date,sales_data_silver,sales_data,transaction_date,date,date
+sales_data,sales_data,store_id,sales_data_silver,sales_data,store_id,uppercase,uppercase
+sales_data,sales_data,product_id,sales_data_silver,sales_data,product_id,uppercase,uppercase
+sales_data,sales_data,product_name,sales_data_silver,sales_data,product_name,title case,title case
+sales_data,sales_data,category,sales_data_silver,sales_data,category,title case,title case
+sales_data,sales_data,quantity,sales_data_silver,sales_data,quantity,drop null,drop null
+sales_data,sales_data,unit_price,sales_data_silver,sales_data,unit_price,fill null with 0,fill null with 0
+sales_data,sales_data,total_amount,sales_data_silver,sales_data,total_amount,fill null with 0,fill null with 0
+sales_data,sales_data,customer_segment,sales_data_silver,sales_data,customer_segment,strip,strip
+sales_data,sales_data,payment_method,sales_data_silver,sales_data,payment_method,lowercase,lowercase
+sales_data,sales_data,_load_timestamp,sales_data_silver,sales_data,_load_timestamp,type_cast,timestamp
+sales_data,sales_data,_source_file,sales_data_silver,sales_data,_source_file,strip,strip
+products,products,product_id,products_silver,products,product_id,uppercase,uppercase
+products,products,product_name,products_silver,products,product_name,title case,title case
+products,products,category,products_silver,products,category,title case,title case
+products,products,standard_price,products_silver,products,standard_price,fill null with 0,fill null with 0
+products,products,_load_timestamp,products_silver,products,_load_timestamp,type_cast,timestamp
+products,products,_source_file,products_silver,products,_source_file,strip,strip
+stores,stores,store_id,stores_silver,stores,store_id,uppercase,uppercase
+stores,stores,store_name,stores_silver,stores,store_name,title case,title case
+stores,stores,region,stores_silver,stores,region,uppercase,uppercase
+stores,stores,city,stores_silver,stores,city,title case,title case
+stores,stores,state,stores_silver,stores,state,uppercase,uppercase
+stores,stores,_load_timestamp,stores_silver,stores,_load_timestamp,type_cast,timestamp
+stores,stores,_source_file,stores_silver,stores,_source_file,strip,strip

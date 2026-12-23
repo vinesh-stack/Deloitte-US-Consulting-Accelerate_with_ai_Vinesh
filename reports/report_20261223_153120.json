@@ -1,0 +1,15 @@
+{
+  "run_id": "20261223_153120_average_transaction_amount",
+  "business_intent": "What is the average sales transaction amount across all transactions?",
+  "generated_at": "2026-12-23T15:31:21",
+  "transaction_rows": 186,
+  "amount_rows": 186,
+  "average_all_transactions": 1215.24,
+  "average_positive_transactions_only": 1316.24,
+  "negative_return_rows": 10,
+  "analysis": "Mean of total_amount over every row; positive-only average is also shown.",
+  "sql_query": "SELECT AVG(total_amount) AS average_amount FROM sales_data;",
+  "narrative": "Across 186 rows, average transaction amount is <b>$1,215.24</b> including returns. Excluding 10 negative-value return rows, the average positive transaction is <b>$1,316.24</b>.",
+  "chart_count": 1,
+  "data_rows": 186
+}

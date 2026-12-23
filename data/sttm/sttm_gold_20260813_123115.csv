@@ -1,0 +1,6 @@
+source_schema,source_table,source_column,target_schema,target_table,target_column,transformation_type,transformation_logic
+silver,sales_data_silver,*,gold,sales_revenue_by_category,*,join,join_left:sales_data_silver:products_silver:product_id
+silver,products_silver,category,gold,sales_revenue_by_category,category,group_by,category
+silver,sales_data_silver,total_amount,gold,sales_revenue_by_category,total_revenue,aggregate,SUM(total_amount) AS total_revenue
+silver,sales_data_silver,quantity,gold,sales_revenue_by_category,total_quantity,aggregate,SUM(quantity) AS total_quantity
+silver,sales_data_silver,transaction_id,gold,sales_revenue_by_category,transaction_count,aggregate,COUNT(transaction_id) AS transaction_count

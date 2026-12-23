@@ -1,0 +1,27 @@
+source_schema,source_table,source_column,target_schema,target_table,target_column,transformation_type,transformation_logic
+public,sales_data,transaction_id,silver,sales_data,transaction_id,drop null,drop null
+public,sales_data,transaction_date,silver,sales_data,transaction_date,date,date
+public,sales_data,store_id,silver,sales_data,store_id,drop null,drop null
+public,sales_data,product_id,silver,sales_data,product_id,drop null,drop null
+public,sales_data,product_name,silver,sales_data,product_name,title case,title case
+public,sales_data,category,silver,sales_data,category,title case,title case
+public,sales_data,quantity,silver,sales_data,quantity,fill null,fill null with 0
+public,sales_data,unit_price,silver,sales_data,unit_price,fill null,fill null with 0
+public,sales_data,total_amount,silver,sales_data,total_amount,fill null,fill null with 0
+public,sales_data,customer_segment,silver,sales_data,customer_segment,title case,title case
+public,sales_data,payment_method,silver,sales_data,payment_method,title case,title case
+public,sales_data,_load_timestamp,silver,sales_data,_load_timestamp,date,date
+public,sales_data,_source_file,silver,sales_data,_source_file,strip,strip
+public,products,product_id,silver,products,product_id,drop null,drop null
+public,products,product_name,silver,products,product_name,title case,title case
+public,products,category,silver,products,category,title case,title case
+public,products,standard_price,silver,products,standard_price,fill null,fill null with 0
+public,products,_load_timestamp,silver,products,_load_timestamp,date,date
+public,products,_source_file,silver,products,_source_file,strip,strip
+public,stores,store_id,silver,stores,store_id,drop null,drop null
+public,stores,store_name,silver,stores,store_name,title case,title case
+public,stores,region,silver,stores,region,title case,title case
+public,stores,city,silver,stores,city,title case,title case
+public,stores,state,silver,stores,state,uppercase,uppercase
+public,stores,_load_timestamp,silver,stores,_load_timestamp,date,date
+public,stores,_source_file,silver,stores,_source_file,strip,strip

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IDAMP Analytics Report - 20260813_125957</title>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .header {
+            background: linear-gradient(135deg, #1e40af, #2563eb);
+            color: white;
+            padding: 40px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        .header p {
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .card h2 {
+            color: #1e40af;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 10px;
+        }
+        .card h3 {
+            color: #374151;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        .narrative {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: #4b5563;
+        }
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+        .chart-container {
+            background: #f9fafb;
+            padding: 20px;
+            border-radius: 6px;
+            border: 1px solid #e5e7eb;
+        }
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.9rem;
+        }
+        .data-table th {
+            background: #f3f4f6;
+            padding: 12px;
+            text-align: left;
+            border-bottom: 2px solid #e5e7eb;
+            font-weight: 600;
+            color: #374151;
+        }
+        .data-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .data-table tr:hover {
+            background: #f9fafb;
+        }
+        .sql-block {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-family: "SF Mono", "Fira Mono", monospace;
+            font-size: 0.85rem;
+            margin: 15px 0;
+        }
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: #9ca3af;
+            border-top: 1px solid #e5e7eb;
+            margin-top: 40px;
+        }
+        .meta {
+            font-size: 0.85rem;
+            color: #9ca3af;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 Analytics Report</h1>
+            <p><strong>Question:</strong> Which product category generated the highest total sales revenue?</p>
+            <p class="meta">Run ID: 20260813_125957 · Generated: 2026-08-13 13:00:21 UTC</p>
+        </div>
+        
+        <div class="card">
+            <h2>📈 Executive Summary</h2>
+            <div class="narrative">
+                The analysis aims to identify the product category that generated the highest total sales revenue. By joining the `sales_data` table with a hypothetical `sales_revenue` table and grouping the results by category, we can calculate the total revenue for each category. The category with the highest total revenue is the answer to the business question. 
+
+Assuming the `sales_revenue` table exists and contains the necessary data, the SQL query provided above would return the category with the highest total sales revenue. This information can be used to inform business decisions, such as optimizing product offerings or targeting marketing efforts.
+
+The results of the analysis would provide valuable insights into the sales performance of different product categories, enabling the company to make data-driven decisions to drive growth and revenue.
+            </div>
+        </div>
+        
+        
+        
+        <div class="card">
+            <h2>📊 Data Table</h2>
+            <table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>pk_gold_id</th>
+      <th>category</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>Apparel</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>BEAUTY</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>Beauty</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>Clothing</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>Cosmetics</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>ELECTRONICS</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>Elec.</td>
+    </tr>
+    <tr>
+      <td>8</td>
+      <td>Electronic</td>
+    </tr>
+    <tr>
+      <td>9</td>
+      <td>Electronics</td>
+    </tr>
+    <tr>
+      <td>10</td>
+      <td>HOME &amp; KITCHEN</td>
+    </tr>
+    <tr>
+      <td>11</td>
+      <td>Home</td>
+    </tr>
+    <tr>
+      <td>12</td>
+      <td>Home &amp; Kitchen</td>
+    </tr>
+    <tr>
+      <td>13</td>
+      <td>SPORTS</td>
+    </tr>
+    <tr>
+      <td>14</td>
+      <td>Sport</td>
+    </tr>
+    <tr>
+      <td>15</td>
+      <td>Sporting Goods</td>
+    </tr>
+    <tr>
+      <td>16</td>
+      <td>Sports</td>
+    </tr>
+    <tr>
+      <td>17</td>
+      <td>apparel</td>
+    </tr>
+    <tr>
+      <td>18</td>
+      <td>beauty</td>
+    </tr>
+    <tr>
+      <td>19</td>
+      <td>electronics</td>
+    </tr>
+    <tr>
+      <td>20</td>
+      <td>home &amp; kitchen</td>
+    </tr>
+    <tr>
+      <td>21</td>
+      <td>sports</td>
+    </tr>
+  </tbody>
+</table>
+        </div>
+        
+        <div class="card">
+            <h2>🔍 Query</h2>
+            <div class="sql-block">SELECT 
+  s.category, 
+  SUM(sr.revenue) AS total_revenue
+FROM 
+  sales_data s
+JOIN 
+  sales_revenue sr ON s.pk_gold_id = sr.pk_gold_id
+GROUP BY 
+  s.category
+ORDER BY 
+  total_revenue DESC
+LIMIT 1;</div>
+        </div>
+        
+        <div class="footer">
+            <p><strong>IDAMP Pipeline</strong> · Intent-Driven Agentic Medallion Pipeline</p>
+            <p>Run ID: <code>20260813_125957</code></p>
+        </div>
+    </div>
+</body>
+</html>
