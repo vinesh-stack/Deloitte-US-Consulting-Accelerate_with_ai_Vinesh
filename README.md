@@ -198,23 +198,3 @@ Each run creates a JSONL file (`audit_logs/<run_id>.jsonl`) with timestamped ent
 {"timestamp": "2026-07-18T19:11:17.123456+00:00", "run_id": "20260718_191117", "agent": "profiler", "action": "completed", "tables_profiled": 3}
 {"timestamp": "...", "run_id": "...", "agent": "sttm_generator", "action": "bronze_sttm_generated", "sttm_path": "..."}
 ```
-
-All outputs share the same run_id for instant traceability.
-
-## Extension Challenges
-
-1. **Swap the LLM provider**: Change `LLM_PROVIDER=groq` in .env; add a branch in `_make_llm()` for Groq's LangChain client.
-2. **Add a second dataset**: Introduce `customers.csv` and wire its join through the Gold STTM.
-3. **Category normalization**: Add a Silver rule that unifies abbreviations into canonical values.
-4. **Add a returns filter**: Let users exclude negative transactions.
-
-## References
-
-- LangChain docs: https://python.langchain.com
-- DuckDB: https://duckdb.org/docs
-- Plotly: https://plotly.com/python
-- GitHub Models (free gpt-4.1-mini): https://github.com/marketplace/models
-
----
-
-**Total build time**: ~2 hours | **LLM calls**: 4 | **Artifact files**: ~15 per run | **Trainees can run this on a laptop in one sitting.**
